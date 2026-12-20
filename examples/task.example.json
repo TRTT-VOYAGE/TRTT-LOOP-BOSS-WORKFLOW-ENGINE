@@ -1,0 +1,32 @@
+{
+  "task_id": "TRTT-EXAMPLE-001",
+  "title": "Document a governed workflow task",
+  "objective": "Show the minimum information required to track an owner-governed task.",
+  "responsible_unit": "Workflow",
+  "status": "BLUEPRINT",
+  "repository_scope": "TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE",
+  "authorization": {
+    "status": "WAITING_FOR_OWNER",
+    "owner": "ABU TAHER",
+    "reference": null,
+    "allowed_operations": []
+  },
+  "acceptance_criteria": [
+    "The task has a stable identifier.",
+    "The responsible unit and repository scope are explicit.",
+    "No implementation is reported before authorization."
+  ],
+  "dependencies": [],
+  "evidence": [
+    {
+      "kind": "DOCUMENT",
+      "status": "PASS",
+      "reference": "docs/ARCHITECTURE.md"
+    },
+    {
+      "kind": "TEST_RUN",
+      "status": "NOT TESTED",
+      "reference": null
+    }
+  ]
+}
