@@ -19,5 +19,5 @@
   "hash_algorithm": "SHA-256",
   "previous_event_hash": null,
   "summary": "Illustrative event fixture; not a record of a live production action.",
-  "event_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+  "event_hash": "055eb1e5a7fc2fa3816934d50f9aef776f21b075f3b3fb9cce504e1c0d29f2c2"
 }
