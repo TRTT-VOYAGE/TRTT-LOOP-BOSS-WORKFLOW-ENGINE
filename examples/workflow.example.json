@@ -1,0 +1,53 @@
+{
+  "workflow_id": "TRTT-WF-REPO-CHANGE",
+  "name": "Owner-governed repository change",
+  "version": "0.1.0",
+  "owner": "ABU TAHER",
+  "steps": [
+    {
+      "step_id": "intake",
+      "name": "Capture request",
+      "responsible_unit": "Workflow",
+      "action": "Record objective, repository, acceptance criteria, and dependencies.",
+      "approval_gate": false,
+      "approval_authority": "NONE",
+      "on_blocked": "STOP"
+    },
+    {
+      "step_id": "policy-review",
+      "name": "Check authorization",
+      "responsible_unit": "Governance",
+      "action": "Verify explicit Owner authorization for the exact repository and operations.",
+      "approval_gate": true,
+      "approval_authority": "OWNER",
+      "on_blocked": "WAIT_FOR_OWNER"
+    },
+    {
+      "step_id": "inspect",
+      "name": "Inspect repository",
+      "responsible_unit": "GitHub Operations",
+      "action": "Read the target branch, repository guidance, existing branches, and open pull requests.",
+      "approval_gate": false,
+      "approval_authority": "NONE",
+      "on_blocked": "STOP"
+    },
+    {
+      "step_id": "quality-check",
+      "name": "Validate proposed change",
+      "responsible_unit": "Quality",
+      "action": "Run available checks and attach exact evidence references.",
+      "approval_gate": false,
+      "approval_authority": "NONE",
+      "on_blocked": "ESCALATE"
+    },
+    {
+      "step_id": "owner-review",
+      "name": "Owner reviews pull request",
+      "responsible_unit": "Governance",
+      "action": "Pause until the human Owner reviews the exact PR head and required checks.",
+      "approval_gate": true,
+      "approval_authority": "OWNER",
+      "on_blocked": "WAIT_FOR_OWNER"
+    }
+  ]
+}
