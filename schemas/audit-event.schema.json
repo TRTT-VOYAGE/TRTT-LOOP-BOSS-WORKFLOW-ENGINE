@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trttvoyage.com/schemas/audit-event.schema.json",
+  "title": "TRTT Loop Boss Audit Event",
+  "description": "A single, hash-linked audit event. The schema validates event shape; it does not provide immutable storage, actor authentication, or tamper-proof retention.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_version",
+    "event_id",
+    "sequence",
+    "event_type",
+    "occurred_at",
+    "recorded_at",
+    "actor",
+    "task_id",
+    "repository_scope",
+    "operation",
+    "outcome",
+    "authorization_id",
+    "evidence_refs",
+    "data_digest",
+    "hash_algorithm",
+    "previous_event_hash",
+    "event_hash"
+  ],
+  "properties": {
+    "event_version": { "type": "integer", "const": 1 },
+    "event_id": { "type": "string", "format": "uuid" },
+    "sequence": { "type": "integer", "minimum": 1 },
+    "event_type": {
+      "enum": [
+        "TASK_ACCEPTED",
+        "AUTHORIZATION_REQUESTED",
+        "AUTHORIZATION_DECIDED",
+        "ACTION_STARTED",
+        "ACTION_COMPLETED",
+        "ACTION_BLOCKED",
+        "TEST_RECORDED",
+        "PR_OPENED",
+        "PR_REVIEWED",
+        "PR_MERGED",
+        "POST_MERGE_VERIFIED"
+      ]
+    },
+    "occurred_at": { "type": "string", "format": "date-time" },
+    "recorded_at": { "type": "string", "format": "date-time" },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "id"],
+      "properties": {
+        "type": { "enum": ["HUMAN_OWNER", "ASSISTANT", "AUTOMATION", "SYSTEM"] },
+        "id": { "type": "string", "minLength": 1, "maxLength": 120 }
+      }
+    },
+    "task_id": { "type": "string", "pattern": "^TRTT-[A-Z0-9][A-Z0-9-]{2,63}$" },
+    "repository_scope": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+    "operation": {
+      "enum": [
+        "READ",
+        "CREATE_BRANCH",
+        "WRITE_FILES",
+        "OPEN_PR",
+        "MERGE",
+        "DEPLOY",
+        "DELETE_BRANCH",
+        "FORCE_PUSH",
+        "PUBLISH",
+        "CHANGE_SECURITY",
+        "NONE"
+      ]
+    },
+    "outcome": { "enum": ["SUCCESS", "BLOCKED", "PENDING", "FAILURE", "NOT_APPLICABLE"] },
+    "authorization_id": {
+      "type": ["string", "null"],
+      "pattern": "^TRTT-AUTH-[A-Z0-9-]{3,48}$"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": { "type": "string", "format": "uri", "maxLength": 2048 }
+    },
+    "data_digest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "hash_algorithm": { "type": "string", "const": "SHA-256" },
+    "previous_event_hash": {
+      "type": ["string", "null"],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "event_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "summary": { "type": "string", "maxLength": 500 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "sequence": { "const": 1 } }, "required": ["sequence"] },
+      "then": { "properties": { "previous_event_hash": { "type": "null" } } }
+    },
+    {
+      "if": { "properties": { "sequence": { "minimum": 2 } }, "required": ["sequence"] },
+      "then": { "properties": { "previous_event_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" } } }
+    }
+  ]
+}
