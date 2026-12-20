@@ -31,6 +31,7 @@ def verify_events(
     events: Iterable[dict[str, Any]], schema: dict[str, Any]
 ) -> list[str]:
     """Return all detectable stream errors; an empty list means local checks pass."""
+    events = list(events)
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
     errors: list[str] = []
     seen_ids: set[str] = set()
@@ -74,17 +75,9 @@ def verify_events(
         # the actual preceding event content, even if its supplied hash is bad.
         previous_hash = calculated_hash
 
-    if not errors and line_number_if_empty(events) == 0:
+    if not events:
         errors.append("stream is empty")
     return errors
-
-
-def line_number_if_empty(events: Iterable[dict[str, Any]]) -> int:
-    """Compatibility helper for callers passing a sized collection."""
-    try:
-        return len(events)  # type: ignore[arg-type]
-    except TypeError:
-        return -1
 
 
 def load_jsonl(path: Path) -> list[dict[str, Any]]:
