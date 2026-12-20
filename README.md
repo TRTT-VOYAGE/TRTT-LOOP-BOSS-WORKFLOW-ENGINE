@@ -32,6 +32,8 @@ These are responsibility boundaries, not claims that six live agents, services, 
 - [Owner Approval Gate reference evaluator](governance/approval_gate.py)
 - [Append-only Audit Trail Contract](docs/APPEND_ONLY_AUDIT_TRAIL.md)
 - [Audit event JSON Schema](schemas/audit-event.schema.json)
+- [Audit Trail Integrity Verifier](docs/AUDIT_TRAIL_INTEGRITY_VERIFIER.md)
+- [Offline audit stream verifier](governance/audit_verifier.py)
 - [Task contract schema](schemas/task.schema.json)
 - [Workflow contract schema](schemas/workflow.schema.json)
 - [Owner authorization schema](schemas/authorization.schema.json)
