@@ -1,0 +1,20 @@
+{
+  "authorization_id": "TRTT-AUTH-EXAMPLE-WAITING",
+  "task_id": "TRTT-EXAMPLE-TASK-001",
+  "repository_scope": "TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE",
+  "requested_by": "ASSISTANT",
+  "owner": "ABU TAHER",
+  "requested_operations": [
+    "CREATE_BRANCH",
+    "WRITE_FILES",
+    "OPEN_PR"
+  ],
+  "requested_at": "2026-12-20T00:00:00Z",
+  "decision": {
+    "status": "WAITING_FOR_OWNER",
+    "approved_operations": [],
+    "decided_by": null,
+    "reference": null,
+    "decided_at": null
+  }
+}
