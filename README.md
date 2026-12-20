@@ -28,6 +28,8 @@ These are responsibility boundaries, not claims that six live agents, services, 
 
 - [Architecture blueprint](docs/ARCHITECTURE.md)
 - [Governance Engine policy and authorization gate](docs/GOVERNANCE_ENGINE.md)
+- [Owner Approval Gate evaluator and decision contract](docs/OWNER_APPROVAL_GATE.md)
+- [Owner Approval Gate reference evaluator](governance/approval_gate.py)
 - [Task contract schema](schemas/task.schema.json)
 - [Workflow contract schema](schemas/workflow.schema.json)
 - [Owner authorization schema](schemas/authorization.schema.json)
