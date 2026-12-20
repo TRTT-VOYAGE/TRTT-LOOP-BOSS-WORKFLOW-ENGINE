@@ -1,2 +1,64 @@
 # TRTT-LOOP-BOSS-WORKFLOW-ENGINE
-The central workflow engine for TRTT-VOYAGE, coordinating six responsibility teams through structured task management, workflow orchestration, approval gates, accountability, and evidence-based execution.
+
+The central, owner-governed workflow engine for TRTT-VOYAGE. It coordinates six responsibility teams through explicit task contracts, workflow definitions, approval gates, accountability, and evidence-based execution.
+
+## Repository identity
+
+| Field | Definition |
+|---|---|
+| Repo Name | TRTT-LOOP-BOSS-WORKFLOW-ENGINE |
+| Job | Define and validate governed cross-team task and workflow contracts. |
+| Connects To | Six responsibility units are defined below. No live API, runtime, or repository integration is verified by this blueprint. |
+| Input | Owner-authorized task requests, declared scope, workflow definitions, and evidence references. |
+| Output | Validated task/workflow records, approval decisions, and auditable execution-state records. |
+| Rule | Owner authority is mandatory; no autonomous approval, merge, deployment, secret access, or scope expansion. |
+
+## Six responsibility teams
+
+1. **Governance** — rules, authority boundaries, and approval decisions.
+2. **GitHub Operations** — repository inspection, branches, pull requests, and review evidence.
+3. **Discovery** — Spider Web discovery and registry stewardship.
+4. **Quality** — validation, testing, and evidence assessment.
+5. **Workflow** — orchestration design and execution coordination.
+6. **Platform** — service/catalog metadata and platform-level coordination.
+
+These are responsibility boundaries, not claims that six live agents, services, or integrations already exist.
+
+## What this repository contains
+
+- [Architecture blueprint](docs/ARCHITECTURE.md)
+- [Task contract schema](schemas/task.schema.json)
+- [Workflow contract schema](schemas/workflow.schema.json)
+- [Validation examples](examples/)
+- [Contract tests](tests/)
+
+## Operating lifecycle
+
+`INTAKE → BLUEPRINT → INSPECT → PLAN → OWNER AUTHORIZATION → FEATURE BRANCH → IMPLEMENT → TEST → PR → EXACT-HEAD READ-BACK → REQUIRED CHECKS / HUMAN REVIEWS → OWNER MERGE → POST-MERGE VERIFY`
+
+The engine describes and validates this lifecycle. It does not itself grant authority or execute external actions.
+
+## Evidence vocabulary
+
+Use only evidence-backed states: `PASS`, `FAIL`, `NOT TESTED`, `NOT VERIFIED`, `BLOCKED`, `TODO`, and `WAITING FOR OWNER`.
+
+A successful file write is not a test. A schema document is not a running workflow. A repository link is not proof of an integration.
+
+## Safety boundary
+
+- Work only within explicit repository and task authorization.
+- Never write directly to the default branch.
+- Never self-approve or merge a pull request.
+- Never delete branches, force-push, deploy, publish, or change account/security settings without separate explicit Owner authorization.
+- Do not store credentials, tokens, private data, or sensitive personal information in this public repository.
+- Treat external systems as disconnected until a specific integration is independently verified.
+- Keep one task and one repository per pull request.
+
+## Current implementation status
+
+This pull request establishes documentation, JSON contracts, examples, and local contract checks. It does **not** implement a production orchestrator, agent runtime, queue, database, API, or live integration.
+
+## Ownership
+
+- Human Owner and decision-maker: **ABU TAHER**
+- Assistant identity for this project: **DIAMOND KING ASSISTANT**
