@@ -1,0 +1,24 @@
+{
+  "authorization_id": "TRTT-AUTH-GOVERNANCE-001",
+  "task_id": "TRTT-GOVERNANCE-001",
+  "repository_scope": "TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE",
+  "requested_by": "ASSISTANT",
+  "owner": "ABU TAHER",
+  "requested_operations": [
+    "CREATE_BRANCH",
+    "WRITE_FILES",
+    "OPEN_PR"
+  ],
+  "requested_at": "2026-12-20T00:00:00Z",
+  "decision": {
+    "status": "APPROVED",
+    "approved_operations": [
+      "CREATE_BRANCH",
+      "WRITE_FILES",
+      "OPEN_PR"
+    ],
+    "decided_by": "ABU TAHER",
+    "reference": "EXAMPLE-ONLY-NOT-A-REAL-OWNER-APPROVAL",
+    "decided_at": "2026-12-20T00:01:00Z"
+  }
+}
