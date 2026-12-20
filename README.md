@@ -27,10 +27,13 @@ These are responsibility boundaries, not claims that six live agents, services, 
 ## What this repository contains
 
 - [Architecture blueprint](docs/ARCHITECTURE.md)
+- [Governance Engine policy and authorization gate](docs/GOVERNANCE_ENGINE.md)
 - [Task contract schema](schemas/task.schema.json)
 - [Workflow contract schema](schemas/workflow.schema.json)
+- [Owner authorization schema](schemas/authorization.schema.json)
+- [Authorization reference validator](governance/authorization.py)
 - [Validation examples](examples/)
-- [Contract tests](tests/)
+- [Contract and governance tests](tests/)
 
 ## Operating lifecycle
 
@@ -56,7 +59,7 @@ A successful file write is not a test. A schema document is not a running workfl
 
 ## Current implementation status
 
-This pull request establishes documentation, JSON contracts, examples, and local contract checks. It does **not** implement a production orchestrator, agent runtime, queue, database, API, or live integration.
+This pull request adds the Governance Engine policy document, authorization JSON Schema, a local reference validator, an illustrative example, and automated tests. It does **not** implement a production orchestrator, identity provider, persistent audit store, queue, API, external connector, or live permission-enforcement service.
 
 ## Ownership
 

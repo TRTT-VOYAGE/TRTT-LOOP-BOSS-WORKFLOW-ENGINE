@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trttvoyage.com/schemas/authorization.schema.json",
+  "title": "TRTT Loop Boss Owner Authorization",
+  "description": "A scoped authorization request and human Owner decision record. This schema does not authenticate the Owner or execute permissions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["authorization_id", "task_id", "repository_scope", "requested_by", "owner", "requested_operations", "requested_at", "decision"],
+  "properties": {
+    "authorization_id": {"type": "string", "pattern": "^TRTT-AUTH-[A-Z0-9-]{3,48}$"},
+    "task_id": {"type": "string", "pattern": "^TRTT-[A-Z0-9][A-Z0-9-]{2,63}$"},
+    "repository_scope": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"},
+    "requested_by": {"enum": ["HUMAN_OWNER", "ASSISTANT", "AUTOMATION"]},
+    "owner": {"type": "string", "const": "ABU TAHER"},
+    "requested_operations": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"enum": ["READ", "CREATE_BRANCH", "WRITE_FILES", "OPEN_PR", "MERGE", "DEPLOY", "DELETE_BRANCH", "FORCE_PUSH", "PUBLISH", "CHANGE_SECURITY"]}
+    },
+    "requested_at": {"type": "string", "format": "date-time"},
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "approved_operations", "decided_by", "reference", "decided_at"],
+      "properties": {
+        "status": {"enum": ["WAITING_FOR_OWNER", "APPROVED", "DENIED", "EXPIRED", "REVOKED"]},
+        "approved_operations": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"enum": ["READ", "CREATE_BRANCH", "WRITE_FILES", "OPEN_PR", "MERGE", "DEPLOY", "DELETE_BRANCH", "FORCE_PUSH", "PUBLISH", "CHANGE_SECURITY"]}
+        },
+        "decided_by": {"type": ["string", "null"]},
+        "reference": {"type": ["string", "null"], "minLength": 1, "maxLength": 2000},
+        "decided_at": {"type": ["string", "null"], "format": "date-time"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "WAITING_FOR_OWNER"}}, "required": ["status"]},
+          "then": {"properties": {"approved_operations": {"maxItems": 0}, "decided_by": {"type": "null"}, "reference": {"type": "null"}, "decided_at": {"type": "null"}}}
+        },
+        {
+          "if": {"properties": {"status": {"const": "APPROVED"}}, "required": ["status"]},
+          "then": {"properties": {"approved_operations": {"minItems": 1}, "decided_by": {"const": "ABU TAHER"}, "reference": {"type": "string", "minLength": 1}, "decided_at": {"type": "string", "format": "date-time"}}}
+        },
+        {
+          "if": {"properties": {"status": {"enum": ["DENIED", "EXPIRED", "REVOKED"]}}, "required": ["status"]},
+          "then": {"properties": {"approved_operations": {"maxItems": 0}, "decided_by": {"const": "ABU TAHER"}, "reference": {"type": "string", "minLength": 1}, "decided_at": {"type": "string", "format": "date-time"}}}
+        }
+      ]
+    }
+  }
+}
