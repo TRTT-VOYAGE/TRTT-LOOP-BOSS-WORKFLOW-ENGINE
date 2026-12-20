@@ -30,6 +30,8 @@ These are responsibility boundaries, not claims that six live agents, services, 
 - [Governance Engine policy and authorization gate](docs/GOVERNANCE_ENGINE.md)
 - [Owner Approval Gate evaluator and decision contract](docs/OWNER_APPROVAL_GATE.md)
 - [Owner Approval Gate reference evaluator](governance/approval_gate.py)
+- [Append-only Audit Trail Contract](docs/APPEND_ONLY_AUDIT_TRAIL.md)
+- [Audit event JSON Schema](schemas/audit-event.schema.json)
 - [Task contract schema](schemas/task.schema.json)
 - [Workflow contract schema](schemas/workflow.schema.json)
 - [Owner authorization schema](schemas/authorization.schema.json)
@@ -61,7 +63,7 @@ A successful file write is not a test. A schema document is not a running workfl
 
 ## Current implementation status
 
-This pull request adds the Governance Engine policy document, authorization JSON Schema, a local reference validator, an illustrative example, and automated tests. It does **not** implement a production orchestrator, identity provider, persistent audit store, queue, API, external connector, or live permission-enforcement service.
+The repository contains local contract schemas, governance reference validators, documentation, examples, and automated tests. The audit trail in particular is a versioned event contract with a hash-chain convention; it is **not** a production audit store. No production orchestrator, identity provider, persistent audit database, queue, API, external connector, or live permission-enforcement service is implemented by this contract.
 
 ## Ownership
 

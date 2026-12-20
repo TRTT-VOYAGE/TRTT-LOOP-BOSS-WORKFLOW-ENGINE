@@ -1,0 +1,23 @@
+{
+  "event_version": 1,
+  "event_id": "8a5f9e3c-4a2d-4d7b-9c61-2e5b7f0a1d33",
+  "sequence": 1,
+  "event_type": "TASK_ACCEPTED",
+  "occurred_at": "2026-12-20T12:00:00Z",
+  "recorded_at": "2026-12-20T12:00:01Z",
+  "actor": {
+    "type": "HUMAN_OWNER",
+    "id": "ABU TAHER"
+  },
+  "task_id": "TRTT-AUDIT-CONTRACT-001",
+  "repository_scope": "TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE",
+  "operation": "READ",
+  "outcome": "SUCCESS",
+  "authorization_id": null,
+  "evidence_refs": [],
+  "data_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "hash_algorithm": "SHA-256",
+  "previous_event_hash": null,
+  "summary": "Illustrative event fixture; not a record of a live production action.",
+  "event_hash": "055eb1e5a7fc2fa3816934d50f9aef776f21b075f3b3fb9cce504e1c0d29f2c2"
+}
