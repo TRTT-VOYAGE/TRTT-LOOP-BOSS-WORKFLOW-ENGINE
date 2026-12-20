@@ -5,6 +5,7 @@ on:
     paths:
       - "schemas/**"
       - "examples/**"
+      - "governance/**"
       - "tests/**"
       - "requirements-dev.txt"
       - ".github/workflows/contract-validation.yml"
@@ -14,6 +15,7 @@ on:
     paths:
       - "schemas/**"
       - "examples/**"
+      - "governance/**"
       - "tests/**"
       - "requirements-dev.txt"
       - ".github/workflows/contract-validation.yml"
