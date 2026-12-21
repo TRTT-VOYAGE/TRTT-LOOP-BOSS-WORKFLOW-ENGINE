@@ -27,6 +27,7 @@ These are responsibility boundaries, not claims that six live agents, services, 
 ## What this repository contains
 
 - [Architecture blueprint](docs/ARCHITECTURE.md)
+- [Spider Web support registry](docs/SPIDER-WEB-SUPPORT-REGISTRY.md)
 - [Governance Engine policy and authorization gate](docs/GOVERNANCE_ENGINE.md)
 - [Owner Approval Gate evaluator and decision contract](docs/OWNER_APPROVAL_GATE.md)
 - [Owner Approval Gate reference evaluator](governance/approval_gate.py)
