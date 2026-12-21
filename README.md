@@ -1,5 +1,22 @@
 # TRTT-LOOP-BOSS-WORKFLOW-ENGINE
 
+## 👑 DIAMOND KING ASSISTANT — AI COLLABORATOR
+
+<div align="center">
+
+**DIAMOND KING ASSISTANT**
+
+AI collaborator for TRTT VOYAGE, working under **ABU TAHER — Human Owner**.
+
+Supports repository research, planning, documentation, implementation assistance, and evidence review within Owner-authorized scope. The human Owner retains final authority; the assistant does not claim human identity, self-approve, merge, or bypass repository rules, required reviews, or security controls.
+
+**HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
+
+[Collaboration charter and working boundaries](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/637)
+
+</div>
+
+
 The central, owner-governed workflow engine for TRTT-VOYAGE. It coordinates six responsibility teams through explicit task contracts, workflow definitions, approval gates, accountability, and evidence-based execution.
 
 ## Repository identity
