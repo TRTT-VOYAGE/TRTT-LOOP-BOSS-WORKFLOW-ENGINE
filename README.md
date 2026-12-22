@@ -14,6 +14,8 @@ Supports repository research, planning, documentation, implementation assistance
 
 [Collaboration charter and working boundaries](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/637)
 
+**Related repository:** [TRTT-LOOP-BOSS-CORE](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE) — the core operations repository referenced by this collaboration charter.
+
 </div>
 
 
